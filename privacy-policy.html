@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitPix Privacy Policy</title>
+  <meta name="description" content="Privacy Policy for FitPix (com.fitpixlabs.fitpix) by FitPix Labs.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --brand: #1565c0;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --code-bg: #eef2f7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --brand: #64b5f6;
+        --bg: #0b1220;
+        --surface: #111a2c;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #23304a;
+        --code-bg: #1b2840;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+    nav {
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+    nav a {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav a:hover { text-decoration: underline; }
+    article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+    }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    h2 {
+      margin: 1.75rem 0 0.6rem;
+      font-size: 1.2rem;
+      color: var(--brand);
+    }
+    h3 {
+      margin: 1.15rem 0 0.4rem;
+      font-size: 1.02rem;
+    }
+    p { margin: 0 0 0.9rem; }
+    ul {
+      margin: 0 0 1rem;
+      padding-left: 1.35rem;
+    }
+    li { margin-bottom: 0.45rem; }
+    code {
+      background: var(--code-bg);
+      padding: 0.12rem 0.35rem;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+    footer {
+      margin-top: 1.75rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav><a href="./">&larr; FitPix Home</a></nav>
+    <article>
+      <h1>FitPix Privacy Policy</h1>
+      <p class="meta">
+        <strong>Effective date:</strong> 2026-11-28<br>
+        <strong>Publisher:</strong> FitPix Labs (<code>com.fitpixlabs.fitpix</code>)
+      </p>
+
+      <p>FitPix is built around a simple principle: <strong>your photos stay on your phone.</strong></p>
+
+      <h2>1. Photos and on-device processing</h2>
+      <ul>
+        <li><strong>100% on-device image processing:</strong> Compressing, resizing, format conversion (JPG, PNG, WebP, HEIC import), background removal, and batch processing all execute locally on your Android device.</li>
+        <li><strong>No photo uploads:</strong> FitPix never uploads, transmits, or backs up your photos to any server.</li>
+        <li><strong>No account required:</strong> You do not need to create an account or sign in to use FitPix.</li>
+        <li><strong>Photo Picker only:</strong> FitPix uses the Android system Photo Picker and does not request broad gallery or storage read permissions (<code>READ_MEDIA_IMAGES</code>, <code>READ_EXTERNAL_STORAGE</code>, or <code>MANAGE_EXTERNAL_STORAGE</code>).</li>
+        <li><strong>Temporary cache hygiene:</strong> Working copies and unshared results live inside the app's private cache directory and are deleted automatically when you return to the home screen or restart the app.</li>
+        <li><strong>Metadata stripping:</strong> By default, FitPix strips EXIF/GPS metadata (location, camera model, capture date) from every exported photo. You may optionally disable stripping for JPEG outputs; an inline warning is displayed whenever metadata is kept.</li>
+        <li><strong>Sharing:</strong> Your photos leave your device only when you explicitly tap <strong>Share</strong> and choose another app.</li>
+      </ul>
+
+      <h2>2. Third-party services and data collected</h2>
+      <p>FitPix contains <strong>no advertising SDKs</strong> and <strong>no third-party analytics or crash-reporting SDKs</strong>. Two libraries are integrated to deliver specific features and process limited non-photo data:</p>
+
+      <h3>a. Google ML Kit Subject Segmentation (Remove background)</h3>
+      <ul>
+        <li>Background removal runs on device through Google Play services.</li>
+        <li>On first use, Google Play services downloads the segmentation model to your device.</li>
+        <li>Per Google ML Kit's Android data disclosure, ML Kit may collect and transmit basic diagnostics and device information (device manufacturer/model, OS version, app package name and version, a per-installation identifier, performance metrics, API configuration, and error codes) over HTTPS to operate and improve ML Kit.</li>
+        <li><strong>Image pixels are never uploaded.</strong></li>
+      </ul>
+
+      <h3>b. RevenueCat &amp; Google Play Billing (FitPix Pro subscriptions)</h3>
+      <ul>
+        <li>If you view or purchase FitPix Pro (weekly, yearly, or lifetime), Google Play Billing processes the payment and RevenueCat verifies your entitlement status so FitPix Pro works across reinstalls and offline.</li>
+        <li>RevenueCat processes purchase history, subscription/entitlement status, and an anonymous app-user identifier over HTTPS.</li>
+        <li>FitPix never receives or stores your payment card details or Google account password.</li>
+      </ul>
+
+      <h2>3. Data retention and deletion</h2>
+      <ul>
+        <li>Because FitPix has no user accounts and does not store your photos on any server, uninstalling the app removes all local preferences and cached entitlement data from your device.</li>
+        <li>To manage or cancel a subscription, open <strong>Google Play Store &rarr; Payments &amp; subscriptions</strong>.</li>
+      </ul>
+
+      <h2>4. Children's privacy</h2>
+      <p>FitPix is a general-audience photo utility and does not knowingly collect personal information from children.</p>
+
+      <h2>5. Changes to this policy</h2>
+      <p>If this policy changes, the updated version will be published at the hosted privacy policy URL and bundled inside the app under <strong>Settings &rarr; Privacy policy</strong>.</p>
+
+      <h2>6. Contact</h2>
+      <p>For privacy questions or requests, contact FitPix Labs using the developer support email listed on the FitPix Google Play Store page.</p>
+    </article>
+    <footer>FitPix Labs &middot; <code>com.fitpixlabs.fitpix</code></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitPix — On-Device Photo Resize, Compress &amp; Convert</title>
+  <meta name="description" content="Resize, compress, convert (JPG, PNG, WebP, HEIC), strip EXIF/GPS metadata, and remove photo backgrounds 100% on-device for Android.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --brand: #1565c0;
+      --brand-light: #e3f2fd;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --brand: #64b5f6;
+        --brand-light: #102a43;
+        --bg: #0b1220;
+        --surface: #111a2c;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #23304a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: linear-gradient(135deg, #0d47a1 0%, #1565c0 55%, #1e88e5 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.25rem 3rem;
+      text-align: center;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 560px;
+      font-size: 1.075rem;
+      opacity: 0.94;
+    }
+    main {
+      padding: 2.25rem 0 3.5rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+    .card h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+      color: var(--brand);
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .privacy-box {
+      background: var(--brand-light);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .privacy-box h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.15rem;
+    }
+    .privacy-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .btn {
+      display: inline-block;
+      background: #1565c0;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #0d47a1; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+    footer a { color: var(--brand); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">100% On-Device Photo Processing</div>
+      <h1>FitPix</h1>
+      <p>Fast Android photo utility to compress, resize, convert, strip EXIF/GPS metadata, and remove backgrounds — without uploading your photos.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="grid" aria-label="Core features">
+        <article class="card">
+          <h2>Compress &amp; Target Size</h2>
+          <p>Shrink large photos by quality slider or exact target file size (KB/MB) for forms, email, and chat.</p>
+        </article>
+        <article class="card">
+          <h2>Resize &amp; Convert</h2>
+          <p>Resize with social, passport, and custom dimensions. Convert between JPG, PNG, WebP, and import HEIC.</p>
+        </article>
+        <article class="card">
+          <h2>Remove Background</h2>
+          <p>On-device subject segmentation with transparent PNG or solid color backdrop — image pixels never leave your phone.</p>
+        </article>
+        <article class="card">
+          <h2>EXIF / GPS Strip &amp; Batch</h2>
+          <p>Strips camera and GPS location metadata by default on every export, with batch mode for up to 30 photos at once.</p>
+        </article>
+      </section>
+
+      <section class="privacy-box">
+        <div>
+          <h2>Your photos stay on your phone</h2>
+          <p>No account, no photo uploads, no ad SDKs, and no third-party analytics. Uses Android Photo Picker only.</p>
+        </div>
+        <a class="btn" href="privacy-policy.html">Read Privacy Policy</a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      FitPix Labs &middot; <code>com.fitpixlabs.fitpix</code> &middot;
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </div>
+  </footer>
+</body>
+</html>
