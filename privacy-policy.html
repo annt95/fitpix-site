@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FitPix Privacy Policy</title>
-  <meta name="description" content="Privacy Policy for FitPix (com.fitpixlabs.fitpix) by FitPix Labs.">
+  <meta name="description" content="Privacy Policy for FitPix (com.anngolabs.fitpix) by AnNgo Labs.">
   <style>
     :root {
       color-scheme: light dark;
@@ -101,8 +101,8 @@
     <article>
       <h1>FitPix Privacy Policy</h1>
       <p class="meta">
-        <strong>Effective date:</strong> 2026-11-28<br>
-        <strong>Publisher:</strong> FitPix Labs (<code>com.fitpixlabs.fitpix</code>)
+        <strong>Effective date:</strong> 2026-12-02<br>
+        <strong>Publisher:</strong> AnNgo Labs (<code>com.anngolabs.fitpix</code>)
       </p>
 
       <p>FitPix is built around a simple principle: <strong>your photos stay on your phone.</strong></p>
@@ -112,14 +112,14 @@
         <li><strong>100% on-device image processing:</strong> Compressing, resizing, format conversion (JPG, PNG, WebP, HEIC import), background removal, and batch processing all execute locally on your Android device.</li>
         <li><strong>No photo uploads:</strong> FitPix never uploads, transmits, or backs up your photos to any server.</li>
         <li><strong>No account required:</strong> You do not need to create an account or sign in to use FitPix.</li>
-        <li><strong>Photo Picker only:</strong> FitPix uses the Android system Photo Picker and does not request broad gallery or storage read permissions (<code>READ_MEDIA_IMAGES</code>, <code>READ_EXTERNAL_STORAGE</code>, or <code>MANAGE_EXTERNAL_STORAGE</code>).</li>
+        <li><strong>Photo Picker for the gallery:</strong> photos from your gallery come through the Android system Photo Picker (photos you take with the camera are taken inside FitPix), and FitPix does not request broad gallery or storage read permissions (<code>READ_MEDIA_IMAGES</code>, <code>READ_EXTERNAL_STORAGE</code>, or <code>MANAGE_EXTERNAL_STORAGE</code>).</li>
         <li><strong>Temporary cache hygiene:</strong> Working copies and unshared results live inside the app's private cache directory and are deleted automatically when you return to the home screen or restart the app.</li>
         <li><strong>Metadata stripping:</strong> By default, FitPix strips EXIF/GPS metadata (location, camera model, capture date) from every exported photo. You may optionally disable stripping for JPEG outputs; an inline warning is displayed whenever metadata is kept.</li>
         <li><strong>Sharing:</strong> Your photos leave your device only when you explicitly tap <strong>Share</strong> and choose another app.</li>
       </ul>
 
       <h2>2. Third-party services and data collected</h2>
-      <p>FitPix contains <strong>no advertising SDKs</strong> and <strong>no third-party analytics or crash-reporting SDKs</strong>. Two libraries are integrated to deliver specific features and process limited non-photo data:</p>
+      <p>FitPix contains <strong>no advertising SDKs</strong> and <strong>no third-party analytics or crash-reporting SDKs</strong>. The libraries below are integrated to deliver specific features and process limited non-photo data. The only usage statistic FitPix records, how often the Pro screen is shown and which feature opened it, goes to RevenueCat and is described in (d):</p>
 
       <h3>a. Google ML Kit Subject Segmentation (Remove background)</h3>
       <ul>
@@ -129,16 +129,34 @@
         <li><strong>Image pixels are never uploaded.</strong></li>
       </ul>
 
-      <h3>b. RevenueCat &amp; Google Play Billing (FitPix Pro subscriptions)</h3>
+      <h3>b. Google ML Kit Face Detection and Selfie Segmentation (ID &amp; passport photos)</h3>
+      <ul>
+        <li>ID &amp; passport photos use two more ML Kit features: <strong>Face Detection</strong> (checks that there is one face, how level the head is and whether the eyes are open, and finds the head so the photo can be framed) and <strong>Selfie Segmentation</strong> (separates the person from the background).</li>
+        <li>Both run on your device and no image leaves it. The Face Detection module is requested from Google Play services when the app is installed or, if that did not happen, the first time you use ID photos; the analysis then runs on your device inside Google Play services. Selfie Segmentation is bundled in the app.</li>
+        <li>Face positions and angles are used in memory only while you frame the photo. FitPix does not store them, does not send them anywhere and does not use them to identify anyone.</li>
+        <li>As with Subject Segmentation, ML Kit may send basic diagnostics and device information (no image pixels) over HTTPS to operate and improve ML Kit.</li>
+        <li><strong>Image pixels are never uploaded.</strong></li>
+      </ul>
+
+      <h3>c. Camera (ID &amp; passport photos)</h3>
+      <ul>
+        <li>FitPix uses the camera <strong>only</strong> when you tap <strong>Take a photo</strong> in the ID &amp; passport photo tool. Android asks for your permission first, and you can choose a photo from your gallery instead.</li>
+        <li>The camera preview and the photo are processed on your device. Nothing is recorded, nothing is uploaded, and the photo is not added to your gallery unless you save the result. FitPix never uses the microphone.</li>
+        <li>The level indicator reads your phone's motion sensor while the camera screen is open. The readings are not stored or sent.</li>
+      </ul>
+
+      <h3>d. RevenueCat &amp; Google Play Billing (FitPix Pro subscriptions)</h3>
       <ul>
         <li>If you view or purchase FitPix Pro (weekly, yearly, or lifetime), Google Play Billing processes the payment and RevenueCat verifies your entitlement status so FitPix Pro works across reinstalls and offline.</li>
         <li>RevenueCat processes purchase history, subscription/entitlement status, and an anonymous app-user identifier over HTTPS.</li>
+        <li><strong>Pro screen statistics:</strong> when the FitPix Pro screen shows plans, FitPix tells RevenueCat that it was shown and which feature opened it (for example &quot;export limit&quot; or &quot;batch&quot;); when you start a purchase, the same feature name is stored with your anonymous RevenueCat app-user identifier. Only a fixed list of feature names is sent, <strong>never photos</strong>, file names, sizes or settings. You can turn this off in <strong>Settings &rarr; Pro screen statistics</strong>; turning it off does not affect purchases and does not delete data already sent.</li>
         <li>FitPix never receives or stores your payment card details or Google account password.</li>
       </ul>
 
       <h2>3. Data retention and deletion</h2>
       <ul>
         <li>Because FitPix has no user accounts and does not store your photos on any server, uninstalling the app removes all local preferences and cached entitlement data from your device.</li>
+        <li>To ask for deletion of the RevenueCat records linked to your purchases, contact us and include your Google Play order number (it starts with <code>GPA.</code>) so we can try to identify them. If you have no order number, contact us with the purchase date and the Google account email shown on the Play receipt. Records from an install that never purchased are linked only to a random identifier we cannot match to you; uninstalling stops them.</li>
         <li>To manage or cancel a subscription, open <strong>Google Play Store &rarr; Payments &amp; subscriptions</strong>.</li>
       </ul>
 
@@ -149,9 +167,9 @@
       <p>If this policy changes, the updated version will be published at the hosted privacy policy URL and bundled inside the app under <strong>Settings &rarr; Privacy policy</strong>.</p>
 
       <h2>6. Contact</h2>
-      <p>For privacy questions or requests, contact FitPix Labs using the developer support email listed on the FitPix Google Play Store page.</p>
+      <p>For privacy questions or requests, contact AnNgo Labs using the developer support email listed on the FitPix Google Play Store page.</p>
     </article>
-    <footer>FitPix Labs &middot; <code>com.fitpixlabs.fitpix</code></footer>
+    <footer>AnNgo Labs &middot; <code>com.anngolabs.fitpix</code></footer>
   </div>
 </body>
 </html>
